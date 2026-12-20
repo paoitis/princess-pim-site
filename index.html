@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Princess Pim and the Hush — Seton Games</title>
+<meta name="description" content="Relight six lighthouses with Pim, a lamplighter princess. An adventure game for iPhone and iPad with no ads.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Bagel Fat One";src:url(fonts/bagel.woff2) format("woff2");font-display:swap}@font-face{font-family:Figtree;font-weight:300 900;src:url(fonts/figtree.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#221048;--pink:#ff6f9c;--sun:#ffd028;--sea:#3fd0c6;--vio:#6b48f2;--big:"Bagel Fat One","Arial Rounded MT Bold",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--pink);color:var(--ink);font:500 18px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}h1,h2,h3,p{margin:0}
+h1,h2,.big{font-family:var(--big);font-weight:400;line-height:.98;letter-spacing:-.01em}h2{font-size:clamp(38px,6.4vw,76px);text-wrap:balance}h3{font-weight:800;font-size:21px;line-height:1.25}
+a{color:inherit;font-weight:700;text-underline-offset:4px}:focus-visible{outline:4px solid var(--ink);outline-offset:3px;border-radius:14px}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}section{position:relative;padding-block:clamp(60px,9vw,120px)}
+.sc::before{content:"";position:absolute;left:0;right:0;top:-25px;height:26px;background:radial-gradient(circle at 50% 100%,var(--c) 68%,#0000 70%) center bottom/54px 26px repeat-x}
+.sc{background:var(--c)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{position:sticky;top:0;z-index:9;padding:10px max(3vw,12px)}header nav{display:flex;gap:2px;width:max-content;max-width:100%;margin:auto;padding:5px;border-radius:99px;background:var(--ink)}
+header a{display:flex;align-items:center;min-height:44px;padding:0 clamp(12px,2.4vw,22px);border-radius:99px;color:#fff;text-decoration:none;font-size:16px}header a:hover{background:var(--sun);color:var(--ink)}
+#top{padding:0;margin-top:-74px;min-height:min(94vh,900px);display:grid;overflow:clip}#top .in{width:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px;align-items:center;padding-top:80px}
+h1{font-size:clamp(60px,11.4vw,168px);line-height:.82;color:#fff}h1 span{display:block;width:max-content;margin-top:.34em;padding:.2em .5em .26em;font-size:.34em;line-height:1;color:var(--ink);background:var(--sun);border-radius:99px;rotate:-3deg}
+#top p{margin:34px 0 24px;max-width:25ch;font-size:clamp(20px,2.1vw,27px);line-height:1.3;font-weight:700}.pill{display:inline-block;padding:15px 28px;border-radius:99px;background:var(--ink);color:#fff;font-weight:800}
+.art{position:relative;align-self:end;height:min(78vh,740px)}.art svg{position:absolute;left:50%;bottom:-16%;width:min(128%,820px);translate:-50% 0;fill:var(--sun);animation:spin 60s linear infinite}.art img{position:absolute}.art .pim{height:96%;width:auto;max-width:none;left:50%;bottom:-5%;translate:-46% 0}.art .lull{width:25%;left:3%;top:22%;animation:bob 3.4s ease-in-out infinite}.art .snail{width:27%;right:-5%;bottom:0}
+@keyframes spin{to{rotate:360deg}}@keyframes bob{50%{translate:0 -16px}}
+@media(max-width:760px){#top .in{grid-template-columns:1fr;padding-top:100px}#top{min-height:0}.art{height:118vw;max-height:620px;margin-top:-10px}h1{font-size:23vw}#top p{margin:24px 0 18px}header nav{width:100%;justify-content:space-between}header a{padding:0 12px;font-size:15px}}
+</style>
+<header><nav aria-label="Main"><a href="#isles">Islands</a><a href="#play">Play</a><a href="#cost">Cost</a><a href="#support">Support</a><a href="#privacy">Privacy</a></nav></header>
+<main>
+<section id="top"><div class="in"><div><h1>Princess Pim <span>and the Hush</span></h1><p>Somebody put out all the lighthouses. Pim is going to light them again.</p><span class="pill">Coming soon to iPhone and iPad</span></div>
+<div class="art"><svg viewBox="-100 -100 200 200" aria-hidden="true"><g id="sun"></g></svg><img class="lull" src="img/c-lull.webp" alt="Lull, a little moon moth"><img class="pim" src="img/c-pim.webp" alt="Princess Pim holding up her flame"><img class="snail" src="img/c-marrow.webp" alt="Marrow, an old snail"></div></div></section>
+
+<style>
+#isles{--c:var(--vio);color:#fff}#isles .head{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:end;justify-content:space-between;margin-bottom:34px}#lit{padding:10px 22px;border-radius:99px;background:var(--sun);color:var(--ink);font-weight:800}
+#il{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,26px)}#il button{position:relative;display:block;width:100%;aspect-ratio:1;padding:0;border:0;background:none;font:inherit;color:var(--ink);cursor:pointer;transition:scale .25s cubic-bezier(.3,1.8,.5,1)}#il button:hover{scale:1.03}#il button:active{scale:.96}
+#il img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:34%}#il .on{opacity:0;transition:opacity .45s}#il [aria-pressed=true] .on{opacity:1}#il [aria-pressed=true]{filter:drop-shadow(0 0 26px #ffd028aa)}
+#il span{position:absolute;left:50%;bottom:-6px;translate:-50% 0;padding:8px 18px;border-radius:99px;background:#fff;font-weight:800;white-space:nowrap}#il [aria-pressed=true] span{background:var(--sun)}
+@media(max-width:700px){#il{grid-template-columns:1fr 1fr;gap:18px 12px}#il span{font-size:15px;padding:7px 12px}}
+</style>
+<section id="isles" class="sc"><div class="in"><div class="head"><h2>Tap an island to light its lamp</h2><span id="lit" role="status">1 of 6 lit</span></div><div id="il"></div></div></section>
+
+<style>
+#play{--c:var(--sun)}#play .lead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:30px;align-items:center}#play .lead p{margin-top:20px;font-size:clamp(19px,1.9vw,23px);line-height:1.45;max-width:44ch}#play .pals{display:flex;align-items:flex-end;justify-content:center}#play .pals img{width:36%;margin-inline:-3%}#play .pals img:nth-child(2){width:41%;z-index:1}
+#ph{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,5vw,64px) clamp(20px,4vw,52px);margin-top:54px}figure{margin:0}figure img{width:100%;border:11px solid var(--ink);border-radius:34px}figure:nth-child(odd) img{rotate:-2deg}figure:nth-child(even) img{rotate:2deg}figcaption{margin-top:18px;font-weight:800;font-size:21px;text-align:center}
+@media(max-width:700px){#play .lead,#ph{grid-template-columns:1fr}figure img{border-width:8px;border-radius:24px}#play .pals{order:-1}}
+</style>
+<section id="play" class="sc"><div class="in"><div class="lead"><div><h2>Sail, explore and make friends</h2><p>Each island has its own animals, puzzles and dungeon. Pim finds a new tool in every one, like a kite that carries her over gaps and seeds that grow into bridges.</p><p>It’s made for kids. Pim reads the opening story out loud, and a button pops up over anything she can use.</p></div><div class="pals"><img src="img/c-pip.webp" alt="Pip the rabbit"><img src="img/c-tock.webp" alt="Tock the bear"><img src="img/c-bodge.webp" alt="Bodge the frog"></div></div>
+<div id="ph"><figure><img src="img/shop.jpg" width="844" height="475" alt="Pim at a striped market stall with a Shop button floating above it"><figcaption>Buy honey buns and cocoa</figcaption></figure><figure><img src="img/huff.jpg" width="844" height="475" alt="Pim faces Old Huff, with a Kite button above him"><figcaption>Beat Old Huff with a kite</figcaption></figure><figure><img src="img/fen.jpg" width="844" height="475" alt="Pim talks to a frog among giant mushrooms"><figcaption>Explore a mushroom forest</figcaption></figure><figure><img src="img/frost.jpg" width="844" height="475" alt="Pim meets a rabbit on a snowy island"><figcaption>Find Pip’s lost mittens</figcaption></figure></div></div></section>
+
+<style>
+#cost{--c:var(--sea)}#cost .g{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;margin-top:38px}#cost article{position:relative;padding:clamp(24px,3vw,38px);border-radius:40px;overflow:clip}#cost .big{font-size:clamp(44px,5.4vw,66px);margin-bottom:12px}#cost h3{margin-bottom:6px}
+#cost .free{grid-row:1/3;background:#fff;display:flex;flex-direction:column;min-height:440px}#cost .free .big{font-size:clamp(90px,15vw,200px);color:var(--pink);line-height:.8}#cost .free img{position:absolute;right:-5%;bottom:-13%;width:56%}#cost .free p{max-width:26ch}#cost .other{background:var(--vio);color:#fff}#cost .tip{background:var(--sun)}#cost .note{margin-top:22px;font-weight:700;max-width:74ch}
+@media(max-width:760px){#cost .g{grid-template-columns:1fr}#cost .free{min-height:430px}}
+</style>
+<section id="cost" class="sc"><div class="in"><h2>No ads. Play the whole first world free.</h2><div class="g">
+<article class="free"><p class="big">$0</p><h3 style="margin-top:22px">Princess Pim and the Hush</h3><p>Six lighthouses, six dungeons and a happy ending.</p><img src="img/c-huff.webp" alt="Old Huff, a grumpy wooden boss"></article>
+<article class="other"><p class="big">$4.99</p><h3>The Otherworld</h3><p>The story goes on with five dark islands, the Smoke Tower, the true ending, New Game+ and wallpapers. You pay once, and your family can share it.</p></article>
+<article class="tip"><p class="big">$0.99 to $1.99</p><h3>Leave a lamp on</h3><p>A tip for the makers, only if you want to. You get three wallpapers. It doesn’t unlock anything in the game.</p></article></div>
+<p class="note">Before anything is bought, a grown-up has to answer a question, and then Apple asks you to confirm. Prices are in US dollars.</p></div></section>
+
+<style>
+#support{--c:var(--pink)}#faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px;margin-top:34px}#faq div{padding:24px 28px;border-radius:30px;background:#fff}#faq h3{margin-bottom:6px}#mail{margin-top:16px;padding:26px 30px;border-radius:30px;background:var(--ink);color:#fff}#mail b{display:block;font:400 30px/1.1 var(--big);color:var(--sun);margin-bottom:4px}#mail a{font-size:20px;overflow-wrap:anywhere}
+</style>
+<section id="support" class="sc"><div class="in"><h2>Need help?</h2><div id="faq">
+<div><h3>Which devices does it work on?</h3><p>iPhones and iPads with iOS or iPadOS 16.4 or newer.</p></div>
+<div><h3>Does it need the internet?</h3><p>Only to download the game, buy something or restore a purchase.</p></div>
+<div><h3>How do I get the Otherworld back on a new device?</h3><p>Use the same Apple account. Open Settings in the game, tap The Otherworld, then tap Restore purchase.</p></div>
+<div><h3>Where are our saved games?</h3><p>On your device. There are three places to save. Deleting the app deletes them too, unless you have a device backup.</p></div>
+<div><h3>How do I save a wallpaper?</h3><p>Open Settings in the game, tap Wallpapers, pick one and tap Save. If nothing happens, open the Settings app on your device and let Princess Pim add photos.</p></div>
+<div><h3>How do I get a refund?</h3><p>Apple handles payments and refunds. Ask at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p></div></div>
+<p id="mail"><b>Email us</b><a href="mailto:support@setongames.com">support@setongames.com</a></p></div></section>
+
+<style>
+#privacy{--c:#fff}#privacy .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:30px 60px;align-items:start}#privacy .side{position:sticky;top:100px}#privacy .side p{margin-top:14px;font-weight:700}#privacy h3{margin:28px 0 4px}#privacy .lead{font-size:22px;line-height:1.4;font-weight:700}
+@media(max-width:760px){#privacy .in{grid-template-columns:1fr}#privacy .side{position:static}}
+</style>
+<section id="privacy" class="sc"><div class="in"><div class="side"><h2>Privacy Policy</h2><p>Last updated December 19, 2026</p></div><div><p class="lead">This policy is for the Princess Pim and the Hush app, made by Seton Games and published by Andres Paolo Villaruel. “We” means both. We don’t collect any personal information from you or your child.</p>
+<h3>What we don’t do</h3><p>The app has no accounts, ads, tracking or analytics. It doesn’t ask for a name, email, age, location or contacts, and there is no chat. We don’t sell or share your data with anyone, because we don’t collect it.</p>
+<h3>Saved games</h3><p>Saved games stay on your device. They may be part of your own device backup (such as iCloud). We can’t see them.</p>
+<h3>Optional purchases and tips</h3><p>Before any purchase, tip or restore, the app asks a grown-up to solve a multiplication question. Apple handles all payments. The app only learns from Apple whether a purchase went through. We never see your name or card details. Apple gives us sales reports that don’t say who you are. Apple’s own <a href="https://www.apple.com/legal/privacy/">privacy policy</a> covers what Apple collects.</p>
+<h3>Photos</h3><p>If you choose to save a wallpaper, the app asks for permission to add it to your Photos library. It can’t see or access any photos you already have.</p>
+<h3>Questions and emails</h3><p>Parents and guardians: for any question about privacy, write to <a href="mailto:support@setongames.com">support@setongames.com</a>. We use your email address and message only to answer you, keep it only as long as needed to reply, and will delete it anytime you ask.</p>
+<h3>Changes</h3><p>If this policy changes, we’ll post the new version here with a new date.</p></div></div></section>
+</main>
+<style>footer{--c:var(--ink);position:relative;color:#fff;padding-block:40px 34px}footer .in{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}footer b{font:400 30px/1 var(--big);color:var(--sun);margin-right:auto}footer a,footer span{display:flex;align-items:center;min-height:44px}</style>
+<footer class="sc"><div class="in"><b>Princess Pim</b><a href="#support">Support</a><a href="#privacy">Privacy policy</a><span>© 2026 Seton Games. Published by Andres Paolo Villaruel.</span></div></footer>
+<script>{
+const $=i=>document.getElementById(i);
+$('sun').innerHTML='<circle r="84"/>'+Array.from({length:16},(_,i)=>`<circle r="17" cx="${(Math.cos(i*Math.PI/8)*83).toFixed(1)}" cy="${(Math.sin(i*Math.PI/8)*83).toFixed(1)}"/>`).join('');
+const I=[['island','Lantern Isle'],['heights','Kitewind Heights'],['fen','Glowmoss Fen'],['frost','Frostbell Cliffs'],['cinder','Cinder Bay'],['tower','Nightglass Tower']];
+$('il').innerHTML=I.map(([i,n],k)=>`<button id="b-${i}" aria-pressed="${!k}"><img src="img/${i}-off.jpg" width="640" height="640" alt=""><img class="on" src="img/${i}-on.jpg" width="640" height="640" alt=""><span>${n}</span></button>`).join('');
+$('il').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');const n=$('il').querySelectorAll('[aria-pressed=true]').length;$('lit').textContent=n===6?'All 6 lit! The ships can see the way home.':`${n} of 6 lit`};
+}</script>
+</body></html>
